@@ -1,15 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<modDesc descVersion="115">
+<modDesc descVersion="117">
     <author>Emme92</author>
-    <version>1.1.0.0</version>
+    <version>1.0.0.0</version>
     <title>
         <en>Motor Sound Configurator</en>
     </title>
     <description>
-        <en><![CDATA[Mod for Farming Simulator 25 (PC / Mac, contains scripts).
-
-Description:
-Adjust the engine and transmission sound of your vehicles in game, without editing XML files. All changes are audible immediately.
+        <en><![CDATA[Adjust the engine and transmission sound of your vehicles in game, without editing XML files. All changes are audible immediately.
 - Presets: ready-made settings for the vehicle model (punchier, more bass, insulated cabin ...), combinable
 - Engine swap: replace the engine sound of a vehicle model completely with the engine of another vehicle: calibrated base game engines (tractors, trucks, a combine), tractors from your mods and DLCs, and all other vehicles (base game, mods, DLCs). Nothing is copied: if a mod is removed, its engine is gone and the own engine plays again
 - Engine & gearbox: volume, pitch & speed, RPM character
@@ -29,18 +26,8 @@ Hotkeys:
 - Engine swap tab, next / previous page of a long list: Page down / Page up; controller: RT / LT
 - All keys can be changed in Options > Controls ("Adjust engine sound")
 
-Changelog 1.1.0.0:
-- Engine swap and extra sounds: engines from your mods and DLCs and of all other base game vehicles (lists "Mods & DLCs" and "Other vehicles" with pages, row "Engine (more)"); if a mod is removed, its engine is kept in the settings and the own engine plays meanwhile
-- Preview also controls engine sounds that follow the relative RPM (e.g. engine loops of mods)
-- Filter overview: a high cutoff no longer counts as muffled
-
-GitHub (source code): https://github.com/emme92/FS25_MotorSoundConfigurator
-
-License: GNU General Public License v3 (https://www.gnu.org/licenses/gpl-3.0.html), (C) 2026 Emme92.]]></en>
-        <de><![CDATA[Mod für Farming Simulator 25 (PC / Mac, enthält Skripte).
-
-Beschreibung:
-Stelle den Motor- und Getriebesound deiner Fahrzeuge direkt im Spiel ein, ohne XML-Dateien zu bearbeiten. Jede Änderung ist sofort zu hören.
+GitHub (source code): https://github.com/emme92/FS25_MotorSoundConfigurator]]></en>
+        <de><![CDATA[Stelle den Motor- und Getriebesound deiner Fahrzeuge direkt im Spiel ein, ohne XML-Dateien zu bearbeiten. Jede Änderung ist sofort zu hören.
 - Presets: fertige Einstellungen für das Fahrzeug-Modell (kerniger, mehr Bass, gedämmte Kabine ...), kombinierbar
 - Motor-Tausch: den Motor-Sound eines Fahrzeug-Modells ganz durch den Motor eines anderen Fahrzeugs ersetzen: eingepegelte Basisspiel-Motoren (Traktoren, Lkw, ein Mähdrescher), Traktoren aus deinen Mods und DLCs und alle anderen Fahrzeuge (Basisspiel, Mods, DLCs). Es wird nichts kopiert: Entfernst du einen Mod, ist sein Motor weg und der eigene läuft wieder
 - Motor & Getriebe: Lautstärke, Tonhöhe & Tempo, Drehzahl-Charakter
@@ -60,14 +47,7 @@ Tastenbelegung:
 - Reiter Motor-Tausch, nächste / vorherige Seite einer langen Liste: Bild ab / Bild auf; Controller: RT / LT
 - Alle Tasten lassen sich unter Optionen > Steuerung ändern („Motorsound einstellen“)
 
-Changelog 1.1.0.0:
-- Motor-Tausch und Zusatz-Sounds: Motoren aus deinen Mods und DLCs und aller anderen Basisspiel-Fahrzeuge (Listen „Mods & DLCs“ und „Andere Fahrzeuge“ mit Seiten, Zeile „Motor (weitere)“); entfernst du einen Mod, bleibt sein Motor in den Einstellungen und solange läuft der eigene Motor
-- Die Vorschau steuert auch Motor-Sounds, die der relativen Drehzahl folgen (z. B. Motor-Loops von Mods)
-- Dämpfungs-Übersicht: eine hohe Grenzfrequenz zählt nicht mehr als gedämpft
-
-GitHub (Quellcode): https://github.com/emme92/FS25_MotorSoundConfigurator
-
-Lizenz: GNU General Public License v3 (https://www.gnu.org/licenses/gpl-3.0.html), (C) 2026 Emme92.]]></de>
+GitHub (Quellcode): https://github.com/emme92/FS25_MotorSoundConfigurator]]></de>
     </description>
     <iconFilename>icon_motorSoundConfigurator.dds</iconFilename>
     <multiplayer supported="true"/>

@@ -1,5 +1,4 @@
 -- Motor Sound Configurator dialog
--- Copyright (C) 2026 Emme92. Licensed under the GNU General Public License v3 (https://www.gnu.org/licenses/gpl-3.0.html).
 -- MessageDialog pattern (as used by the UsedPlus mod): loaded once with g_gui:loadGui in loadMap, opened with
 -- MotorSoundConfiguratorDialog.show(vehicleData). Every change is applied immediately (live). "Apply" saves the
 -- settings file, "Cancel" (also Esc) restores the settings from when the dialog was opened, after a question if
@@ -1444,6 +1443,7 @@ end
 
 -- "Extra sounds" page: one row per layer group (choice incl. "Off" + volume), one layer per group active
 function MotorSoundConfiguratorDialog:updateLayerRows()
+    MotorSoundConfigurator.ensureModEnginesDetected()
     local groups = MotorSoundConfigurator.getLayerGroups()
     local modelLayers = MotorSoundConfigurator.getModelLayers(self:getModelKey()) or {}
     local volumeSteps = MotorSoundConfiguratorDialog.getLayerVolumeSteps()
@@ -1644,6 +1644,7 @@ end
 -- hidden), the volume slider only usable during a swap; without own engine samples the engines are locked and a hint
 -- replaces the volume row
 function MotorSoundConfiguratorDialog:updateSwapPage()
+    MotorSoundConfigurator.ensureModEnginesDetected()
     if not self.isSwapViewChosen then
         self:chooseSwapView()
     end

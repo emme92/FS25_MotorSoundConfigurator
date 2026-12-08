@@ -39,7 +39,7 @@ Full guide: **[docs/GUIDE.md](docs/GUIDE.md)**
   TestRunner).
 - Load order of the Lua files: `modDesc.xml` (`extraSourceFiles`). Extra sounds: catalog `sounds/layers.xml`, only base
   game sounds via `$data/...`; engines of other vehicles (`src/ModEngines.lua`) are read from their own installed sound
-  files when the map loads, nothing is copied.
+  files on first use, nothing is copied.
 - Icon: `tools/make_icon.ps1` puts `assets/icon_source_transparent.png` on the official ModHub icon template of GIANTS
   (not included here, available from GIANTS).
 - Mod messages are written to `Documents\My Games\FarmingSimulator2025\log.txt` with the prefix
@@ -78,8 +78,8 @@ evaluate how to work with them.
 version or a mod containing this code must release it under the GPL v3 as well, with source code, and mark the
 changes. Applies to this mod's own files. Sounds and templates of the base game are only referenced via `$data/...`
 and belong to GIANTS Software; engines of other mods and DLCs are loaded from their installed files at runtime and
-belong to their authors. The mod zip contains no `LICENSE` file (ModHub only allows game file types); every
-Lua file and the mod description carry the GPL notice with a link to the license text.
+belong to their authors. The mod zip contains no `LICENSE` file or copyright notices (ModHub requirements); the license
+applies to this repository and the mod's own files.
 
 ---
 
@@ -122,7 +122,7 @@ Ausführliche Anleitung: **[docs/ANLEITUNG.md](docs/ANLEITUNG.md)**
   Icon, `src/`, `l10n/`, `gui/` und `sounds/` (nur Dateitypen, die das Spiel lädt, wie es der GIANTS-TestRunner
   verlangt).
 - Ladereihenfolge der Lua-Dateien: `modDesc.xml` (`extraSourceFiles`). Zusatz-Sounds: Katalog `sounds/layers.xml`, nur
-  Basisspiel-Sounds über `$data/...`; Motoren anderer Fahrzeuge (`src/ModEngines.lua`) werden beim Laden der Karte aus
+  Basisspiel-Sounds über `$data/...`; Motoren anderer Fahrzeuge (`src/ModEngines.lua`) werden bei erster Nutzung aus
   deren installierten Sound-Dateien gelesen, nichts wird kopiert.
 - Icon: `tools/make_icon.ps1` legt `assets/icon_source_transparent.png` auf die offizielle ModHub-Icon-Vorlage von
   GIANTS (hier nicht enthalten, bei GIANTS erhältlich).
@@ -162,6 +162,5 @@ bisherigen Arbeitsweise, Code von Hand zu schreiben, zu vergleichen und den Umga
 oder eine Mod mit diesem Code weitergibt, muss sie ebenfalls unter der GPL v3 und mit Quellcode veröffentlichen und
 Änderungen kenntlich machen. Gilt für die eigenen Dateien dieser Mod. Sounds und Templates aus dem Basisspiel werden
 nur über `$data/...` referenziert und gehören GIANTS Software; Motoren anderer Mods und DLCs werden zur Laufzeit aus
-deren installierten Dateien geladen und gehören ihren Autoren. Das Mod-Zip enthält keine `LICENSE`-Datei (der ModHub
-erlaubt nur Spiel-Dateitypen); jede Lua-Datei und die Mod-Beschreibung tragen den GPL-Hinweis mit Link zum
-Lizenztext.
+deren installierten Dateien geladen und gehören ihren Autoren. Das Mod-Zip enthält keine `LICENSE`-Datei und keine
+Copyright-Hinweise (ModHub-Anforderungen); die Lizenz gilt für dieses Repository und die eigenen Dateien der Mod.

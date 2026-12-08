@@ -1,5 +1,4 @@
 -- Motor Sound Configurator: engines from mods and DLCs
--- Copyright (C) 2026 Emme92. Licensed under the GNU General Public License v3 (https://www.gnu.org/licenses/gpl-3.0.html).
 -- v1.1.0.0 (user 2026-10-20, docs/CONCEPT.md "Motoren aus Mods und DLCs"): the engine samples of every motorized store
 -- item that is not base game (mods, unlocked DLCs, no bundle items) are offered on the "Engine swap" tab ("Mods & DLCs")
 -- and as the extra sound group MOD_ENGINE_GROUP. Nothing is copied: the samples are loaded from the donor's own sound
@@ -43,6 +42,8 @@ MotorSoundConfigurator.modEngines = {}
 MotorSoundConfigurator.modEnginesByName = {}
 -- layer name of a left-out identical engine -> layer name of the kept one (detectModEngines)
 MotorSoundConfigurator.modEngineAliases = {}
+-- true after detectModEngines has run for the current map (reset in deleteMap)
+MotorSoundConfigurator.modEnginesDetected = false
 -- donor keys already warned about as missing (one warning per engine)
 MotorSoundConfigurator.missingModEngineWarned = {}
 
@@ -64,7 +65,23 @@ end
 
 -- a mod engine saved for a model whose donor is not available now (mod removed or not active, multiplayer client)
 function MotorSoundConfigurator.isModEngineMissing(layerName)
-    return MotorSoundConfigurator.isModEngineName(layerName) and MotorSoundConfigurator.modEnginesByName[layerName] == nil
+    if not MotorSoundConfigurator.isModEngineName(layerName) then
+        return false
+    end
+    MotorSoundConfigurator.ensureModEnginesDetected()
+    return MotorSoundConfigurator.modEnginesByName[layerName] == nil
+end
+
+
+-- runs detectModEngines once per map on first need (engine swap tab, "Extra sounds" tab, mscLayer or a saved
+-- <layer donor="..."/>), avoiding store XML reads during map load
+function MotorSoundConfigurator.ensureModEnginesDetected()
+    if not MotorSoundConfigurator.modEnginesDetected then
+        MotorSoundConfigurator.detectModEngines()
+        if #MotorSoundConfigurator.layerCatalog > 0 then
+            MotorSoundConfigurator.addModEngineGroup()
+        end
+    end
 end
 
 
@@ -344,8 +361,8 @@ function MotorSoundConfigurator.getModEnginesOfKind(isTractor)
 end
 
 
--- scans the store items in loadMap (StoreManager:loadMapData loads the mod and DLC items before, StoreManager.lua:
--- 168-180; item fields StoreManager:loadItem :856-988); locked DLC items left out (getIsItemUnlocked :707). Base game
+-- scans the store items on first need (ensureModEnginesDetected; StoreManager:loadMapData loads the mod and DLC items
+-- before, StoreManager.lua:168-180; item fields StoreManager:loadItem :856-988); locked DLC items left out (getIsItemUnlocked :707). Base game
 -- vehicles are included too (user 2026-10-20: e.g. the Prinoth Leitwolf under "Other vehicles"), the ones whose engine
 -- is in the catalog drop out. Base game = the vehicle XML is not in a mod / DLC folder (network filename without
 -- "$moddir$" / "$pdlcdir$"); customEnvironment does not tell, a map mod lists base game vehicles under its own one.
@@ -473,8 +490,9 @@ function MotorSoundConfigurator.detectModEngines()
     MotorSoundConfigurator.modEngines = engines
     MotorSoundConfigurator.modEnginesByName = byName
     MotorSoundConfigurator.modEngineAliases = aliases
+    MotorSoundConfigurator.modEnginesDetected = true
     MotorSoundConfigurator.missingModEngineWarned = {}
-    MotorSoundConfigurator.log("Detected engines: %d (%d mod / DLC tractors) from %d vehicles (%d identical, %d already in the base game catalog) in %d ms",
+    MotorSoundConfigurator.logDebug("Detected engines: %d (%d mod / DLC tractors) from %d vehicles (%d identical, %d already in the base game catalog) in %d ms",
         #engines, #MotorSoundConfigurator.getModEnginesOfKind(true), counts.vehicles, counts.duplicates, counts.inCatalog,
         math.floor((getTimeSec() - startTime) * 1000 + 0.5))
 end

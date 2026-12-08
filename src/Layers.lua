@@ -1,5 +1,4 @@
 -- Motor Sound Configurator: extra sound layers
--- Copyright (C) 2026 Emme92. Licensed under the GNU General Public License v3 (https://www.gnu.org/licenses/gpl-3.0.html).
 -- Catalog sounds/layers.xml, engine class of a vehicle, attaching / detaching layers according to the settings.
 
 ---------------------------------------------------------------------------
@@ -108,14 +107,19 @@ function MotorSoundConfigurator.loadLayerCatalog()
     MotorSoundConfigurator.addModEngineGroup()
     -- sorted list of the engine swap tab, built again from the new catalog (EngineSwap.lua)
     MotorSoundConfigurator.swapEngines = nil
-    MotorSoundConfigurator.log("Layer catalog: %d layers in %d groups", #catalog, #groups)
+    MotorSoundConfigurator.logDebug("Layer catalog: %d layers in %d groups", #catalog, #groups)
 end
 
 
 -- the engines from mods and DLCs (ModEngines.lua) as their own group right after the group "engine" (dialog row
--- "Engine (mods & DLCs)" below "Engine"); not added without mod engines. They are not in layerCatalog (getCatalogLayer
--- finds them by name)
+-- "Engine (mods & DLCs)" below "Engine"); not added without mod engines. Replaces any existing group entry so it can
+-- be called again after deferred detection. They are not in layerCatalog (getCatalogLayer finds them by name)
 function MotorSoundConfigurator.addModEngineGroup()
+    for index = #MotorSoundConfigurator.layerGroups, 1, -1 do
+        if MotorSoundConfigurator.layerGroups[index].name == MotorSoundConfigurator.MOD_ENGINE_GROUP then
+            table.remove(MotorSoundConfigurator.layerGroups, index)
+        end
+    end
     local engines = MotorSoundConfigurator.modEngines
     if engines == nil or #engines == 0 then
         return
@@ -143,6 +147,7 @@ end
 function MotorSoundConfigurator.getCatalogLayer(layerName)
     -- engines from mods and DLCs (ModEngines.lua); nil if the donor is missing
     if MotorSoundConfigurator.isModEngineName(layerName) then
+        MotorSoundConfigurator.ensureModEnginesDetected()
         return MotorSoundConfigurator.modEnginesByName[layerName]
     end
     -- normally loaded in loadMap; vehicles loading earlier would find it empty

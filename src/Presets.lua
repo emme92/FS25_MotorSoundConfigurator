@@ -1,5 +1,4 @@
 -- Motor Sound Configurator: presets
--- Copyright (C) 2026 Emme92. Licensed under the GNU General Public License v3 (https://www.gnu.org/licenses/gpl-3.0.html).
 -- Fixed sets of factors and extra sounds, always for the model of the current vehicle (user 2026-10-02).
 -- Applying a preset sets only its own values (presets can be combined, the last one wins where they overlap),
 -- nothing about presets is saved: a preset counts as active while all of its values are still set like that.

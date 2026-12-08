@@ -1,5 +1,4 @@
 -- Motor Sound Configurator: console commands (testing and advanced use)
--- Copyright (C) 2026 Emme92. Licensed under the GNU General Public License v3 (https://www.gnu.org/licenses/gpl-3.0.html).
 
 ---------------------------------------------------------------------------
 -- Console commands (for testing without restarting the game)
@@ -26,6 +25,7 @@ function MotorSoundConfigurator:consoleCommandLayer(layerName, arg)
         return err
     end
 
+    MotorSoundConfigurator.ensureModEnginesDetected()
     -- an engine whose mod / DLC is missing can still be removed (review 2026-10-20)
     local isMissingRemove = arg == "remove" and MotorSoundConfigurator.isModEngineMissing(layerName)
     if layerName == nil or (MotorSoundConfigurator.getCatalogLayer(layerName) == nil and not isMissingRemove) then
@@ -106,8 +106,16 @@ end
 -- mscDebug: details per vehicle, layer and model in the log on / off (not saved)
 function MotorSoundConfigurator:consoleCommandDebug()
     MotorSoundConfigurator.debug = not MotorSoundConfigurator.debug
-    if MotorSoundConfigurator.debug and MotorSoundConfigurator.settings ~= nil then
-        MotorSoundConfigurator.logSettings()
+    if MotorSoundConfigurator.debug then
+        local mission = g_currentMission
+        MotorSoundConfigurator.log("v%s (%s, isServer %s, isClient %s, dedicatedServer %s, isMultiplayer %s)",
+            MotorSoundConfigurator.getModVersion(), MotorSoundConfigurator.getRoleText(),
+            tostring(mission ~= nil and mission.getIsServer ~= nil and mission:getIsServer()),
+            tostring(mission ~= nil and mission.getIsClient ~= nil and mission:getIsClient()),
+            tostring(MotorSoundConfigurator.isDedicatedServer()), tostring(MotorSoundConfigurator.isMultiplayer()))
+        if MotorSoundConfigurator.settings ~= nil then
+            MotorSoundConfigurator.logSettings()
+        end
     end
     return string.format("Debug log %s", MotorSoundConfigurator.debug and "on" or "off")
 end

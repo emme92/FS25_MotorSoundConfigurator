@@ -1,5 +1,4 @@
 -- Motor Sound Configurator: hooks into the game
--- Copyright (C) 2026 Emme92. Licensed under the GNU General Public License v3 (https://www.gnu.org/licenses/gpl-3.0.html).
 -- Motorized (load, delete, update for the dialog preview, action events), Attachable (implements: load, delete),
 -- VehicleSystem (savegame save) and the Alt+M action.
 

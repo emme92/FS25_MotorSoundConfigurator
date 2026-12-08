@@ -1,5 +1,4 @@
 -- Motor Sound Configurator: engine swap
--- Copyright (C) 2026 Emme92. Licensed under the GNU General Public License v3 (https://www.gnu.org/licenses/gpl-3.0.html).
 -- Tab "Engine swap" (user 2026-10-11, replaces the engine swap presets of v0.13.0.0): the own engine of the model at
 -- 0 % (before: 10 %, still audible) and one engine of the catalog group "engine" instead, at its own volume.
 -- Always for the model of the current vehicle. Nothing about the swap is saved: it counts as active while the model's

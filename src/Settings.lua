@@ -1,5 +1,4 @@
 -- Motor Sound Configurator: settings
--- Copyright (C) 2026 Emme92. Licensed under the GNU General Public License v3 (https://www.gnu.org/licenses/gpl-3.0.html).
 -- Global factors and per model overrides / layers, loaded from and saved to <savegame>/motorSoundConfigurator.xml
 -- (multiplayer client: <profile>/modSettings/FS25_MotorSoundConfigurator/settings.xml, see getConfigPath).
 
@@ -149,7 +148,7 @@ function MotorSoundConfigurator.loadSettings()
     local path = MotorSoundConfigurator.getConfigPath()
 
     if path == nil then
-        MotorSoundConfigurator.log("No savegame directory yet (new savegame), using 100%%. %s is written when the game is saved", MotorSoundConfigurator.CONFIG_FILENAME)
+        MotorSoundConfigurator.logDebug("No savegame directory yet (new savegame), using 100%%. %s is written when the game is saved", MotorSoundConfigurator.CONFIG_FILENAME)
     else
         local xmlFile = XMLFile.loadIfExists("motorSoundConfiguratorXML", path)
         if xmlFile ~= nil then
@@ -178,6 +177,7 @@ function MotorSoundConfigurator.loadSettings()
                         -- engine from a mod / DLC (v1.1.0.0): <layer donor="<key of the donor vehicle>"/>
                         local donorKey = xmlFile:getString(layerKey .. "#donor")
                         if donorKey ~= nil and donorKey ~= "" then
+                            MotorSoundConfigurator.ensureModEnginesDetected()
                             layerName = MotorSoundConfigurator.getModEngineLayerName(donorKey)
                             -- identical engine of another vehicle kept instead (e.g. a DLC vehicle using a base game
                             -- sound) or the same engine in the base game catalog: the setting moves to it, saved under
@@ -234,13 +234,13 @@ function MotorSoundConfigurator.loadSettings()
             end)
 
             xmlFile:delete()
-            MotorSoundConfigurator.log("Loaded %s", path)
+            MotorSoundConfigurator.logDebug("Loaded %s", path)
         elseif fileExists(path) then
             -- there but not readable (e.g. a broken write): said clearly, it is replaced by the next save (review #40)
             MotorSoundConfigurator.logError("Cannot read %s (broken file?), using 100%%. The file is replaced on the next save", path)
         else
             -- nothing written here: the file is created by the first "Apply" or savegame save (review 2026-10-03)
-            MotorSoundConfigurator.log("No settings file yet (%s), using 100%%", path)
+            MotorSoundConfigurator.logDebug("No settings file yet (%s), using 100%%", path)
         end
     end
 
@@ -290,7 +290,7 @@ end
 function MotorSoundConfigurator.saveSettings(settings, path)
     path = path or MotorSoundConfigurator.getConfigPath(true)
     if path == nil then
-        MotorSoundConfigurator.log("No savegame directory yet, settings are kept until the game is saved")
+        MotorSoundConfigurator.logDebug("No savegame directory yet, settings are kept until the game is saved")
         return false
     end
 
@@ -353,7 +353,7 @@ function MotorSoundConfigurator.saveSettings(settings, path)
 
     xmlFile:save()
     xmlFile:delete()
-    MotorSoundConfigurator.log("Saved %s", path)
+    MotorSoundConfigurator.logDebug("Saved %s", path)
     return true
 end
 

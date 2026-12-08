@@ -1,5 +1,4 @@
 -- Motor Sound Configurator
--- Copyright (C) 2026 Emme92. Licensed under the GNU General Public License v3 (https://www.gnu.org/licenses/gpl-3.0.html).
 -- Factors for engine, transmission, cabin & fan and rattle sounds of all motorized vehicles: volume, pitch, rpm character
 -- and the lowpass cutoff frequency and gain (indoor / outdoor separately), plus extra sounds (layers) per model.
 -- Every factor multiplies the original value from the vehicle sound XML, 1.0 restores it exactly. Global factors
@@ -128,8 +127,8 @@ MotorSoundConfigurator.settings = nil
 MotorSoundConfigurator.vehicleData = {}
 
 
--- details per vehicle / layer / model in the log, switched with the console command mscDebug (never saved);
--- normally only errors, warnings and one line per load / save (ModHub review 2026-10-03)
+-- details per vehicle / layer / model and status messages in the log, switched with the console command mscDebug
+-- (never saved); normally only warnings and errors are logged
 MotorSoundConfigurator.debug = false
 
 

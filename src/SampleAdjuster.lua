@@ -1,5 +1,4 @@
 -- Motor Sound Configurator: sample classification and scaling
--- Copyright (C) 2026 Emme92. Licensed under the GNU General Public License v3 (https://www.gnu.org/licenses/gpl-3.0.html).
 -- Sorts the vehicle's samples into motor / gearbox / cabin / rattle and its work sounds into work / discharge (implements:
 -- implementWork / implementDrive / implementRattle), remembers their original values and applies the factors.
 

@@ -26,7 +26,7 @@ if (Test-Path $luaCheck) {
     Write-Host 'Lua check skipped (tools\luacheck not found)'
 }
 
-$include = @('modDesc.xml')   # LICENSE not packed: TestRunner allows only game file types; GPL notice in the Lua headers and the description
+$include = @('modDesc.xml')   # LICENSE not packed: TestRunner allows only game file types
 $include += Get-ChildItem $src -Filter 'icon*.dds' | ForEach-Object { $_.Name }
 $files = @()
 foreach ($name in $include) { $files += Get-Item (Join-Path $src $name) }
